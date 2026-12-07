@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON ÉLÉGANCE - Parfum Original 100%</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-video">
+
+<!-- Video background (dir bg.mp4 f nafs l-folder). Ila mabghitihach, mseh had l-ligne -->
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- Particules + lumière animée -->
+<canvas id="fx"></canvas>
+<div class="spot"></div>
+
+<div class="marquee"><span>PARFUM ORIGINAL 100% • LIVRAISON PARTOUT AU MAROC • PAIEMENT À LA LIVRAISON • -10% SUR LA 2ÈME COMMANDE • PARFUM ORIGINAL 100% • LIVRAISON PARTOUT AU MAROC •</span></div>
+
+<header>
+  <div class="logo">MAISON <b>ÉLÉGANCE</b></div>
+  <nav>
+    <a href="#collection">Collection</a>
+    <a href="#bestsellers">Best-Sellers</a>
+    <a href="#avis">Avis</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="wa-btn" href="https://wa.me/212680081185?text=Bonjour MAISON ÉLÉGANCE, je veux commander" target="_blank">WhatsApp 💬</a>
+</header>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">✦ MAISON ÉLÉGANCE ✦</p>
+    <h1>Une présence.<br><em>Une signature.</em></h1>
+    <p class="hero-desc">Parfums originaux 100% authentiques. Tenue 12h+, sillage fort. Livraison partout au Maroc, paiement à la livraison.</p>
+    <div class="hero-btns">
+      <a class="btn-gold" href="#collection">Découvrir les Parfums ↗</a>
+      <a class="btn-dark" href="https://wa.me/212680081185" target="_blank">Commander sur WhatsApp</a>
+    </div>
+    <div class="badges"><span>✓ 100% Original</span><span>✓ Livraison Rapide</span><span>✓ Paiement à la livraison</span></div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=800" alt="Parfum 1">
+    <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800" alt="Parfum 2">
+    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800" alt="Parfum 3">
+  </div>
+</div>
+
+<section id="collection">
+  <h2 class="sec-title">La Collection <b>Maison</b></h2>
+  <p class="sec-sub">12 parfums originaux, choisis pour vous.</p>
+  <div class="filters">
+    <button class="active" onclick="filterCat('all',this)">Tout</button>
+    <button onclick="filterCat('Homme',this)">Homme</button>
+    <button onclick="filterCat('Femme',this)">Femme</button>
+    <button onclick="filterCat('Mixte',this)">Mixte</button>
+  </div>
+  <input class="search" id="search" placeholder="🔍 Rechercher un parfum..." oninput="render()">
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="bestsellers" class="dark-sec">
+  <h2 class="sec-title">🔥 Best-<b>Sellers</b></h2>
+  <p class="sec-sub">Les plus demandés au Maroc</p>
+  <div class="grid" id="bestGrid"></div>
+</section>
+
+<section>
+  <h2 class="sec-title">Pourquoi <b>Nous Choisir</b></h2>
+  <p class="sec-sub">Cliquez pour découvrir</p>
+  <div class="why">
+    <button onclick="openInfo('originaux')"><span class="ico">💎</span><h3>100% Originaux</h3><p>Vérifiés par code-barres, garantie remboursement.</p></button>
+    <button onclick="openInfo('livraison')"><span class="ico">🚚</span><h3>Livraison Rapide</h3><p>Casablanca 24h, autres villes 24-48h.</p></button>
+    <button onclick="openInfo('service')"><span class="ico">💬</span><h3>Service Client</h3><p>WhatsApp 7j/7, réponse en 5 min.</p></button>
+    <button onclick="openInfo('paiement')"><span class="ico">💰</span><h3>Paiement à la livraison</h3><p>Vous payez quand vous recevez.</p></button>
+  </div>
+</section>
+
+<section id="avis">
+  <h2 class="sec-title">Ce que disent <b>nos clients</b></h2>
+  <div class="reviews">
+    <div class="rev" onclick="openReview(this)"><b>★★★★★</b><p>"Asad wa3er, riha katb9a nhar kamel. Service rapide."</p><small>- Youssef, Casablanca</small></div>
+    <div class="rev" onclick="openReview(this)"><b>★★★★★</b><p>"Khamrah original 100%, 7sen men li kent kantwa9e3."</p><small>- Salma, Rabat</small></div>
+    <div class="rev" onclick="openReview(this)"><b>★★★★★</b><p>"Commandit lbar7, wsleni lyoma. Merci Maison Élégance."</p><small>- Omar, Marrakech</small></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">Comment <b>Commander</b></h2>
+  <div class="steps">
+    <div class="step" onclick="goOrder()"><span>1</span><h3>Choisissez</h3><p>Choisissez votre parfum</p></div>
+    <div class="step" onclick="goOrder()"><span>2</span><h3>WhatsApp</h3><p>Envoyez-nous un message</p></div>
+    <div class="step" onclick="goOrder()"><span>3</span><h3>Confirmation</h3><p>On confirme votre commande</p></div>
+    <div class="step" onclick="goOrder()"><span>4</span><h3>Livraison</h3><p>Vous recevez et vous payez</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="sec-title">Questions <b>Fréquentes</b></h2>
+  <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Les parfums sont-ils originaux ? <span>+</span></button><div class="faq-a">Oui, 100% originaux, vérifiés, garantie remboursement si faux.</div></div>
+  <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Combien de temps pour la livraison ? <span>+</span></button><div class="faq-a">Casablanca 24h, autres villes 24-48h. 30 DH, gratuite dès 500 DH.</div></div>
+  <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Comment payer ? <span>+</span></button><div class="faq-a">Paiement à la livraison, en espèces.</div></div>
+  <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Combien de temps tient le parfum ? <span>+</span></button><div class="faq-a">12h+, parfum pur, sillage fort.</div></div>
+</section>
+
+<div class="order" id="order">
+  <h2>Commandez <span>Maintenant</span></h2>
+  <p>WhatsApp 0680081185 - Réponse en 5 min</p>
+  <a class="btn-gold" href="https://wa.me/212680081185?text=Bonjour MAISON ÉLÉGANCE, je veux commander" target="_blank">Commander sur WhatsApp ↗</a>
+</div>
+
+<footer>MAISON ÉLÉGANCE - Parfum Original 100%<br>WhatsApp : 0680081185 • Casablanca, Maroc • 7j/7 de 9h à 23h<br>© 2026 Maison Élégance. Tous droits réservés.</footer>
+
+<a class="float-wa" href="https://wa.me/212680081185" target="_blank">💬</a>
+
+<div class="cart-bar" id="cartBar"><span id="cartText">🛒 0 article - 0 DH</span><a class="btn-gold" href="https://wa.me/212680081185" target="_blank">Commander</a></div>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
